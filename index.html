@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usef Tassi | Knowledge Seeker & AI Student</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #d4af37; --deep-navy: #0a0f1d; }
+        body { font-family: 'Space Grotesk', sans-serif; background-color: var(--deep-navy); color: #e2e8f0; scroll-behavior: smooth; transition: all 0.4s ease; }
+        .serif { font-family: 'Playfair Display', serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        .glass-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+        .nav-link { position: relative; transition: color 0.3s; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: var(--gold); transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        .rtl { direction: rtl; }
+        .light-mode { background-color: #f8fafc; color: #1e293b; }
+        .light-mode .text-white { color: #0f172a !important; }
+        .light-mode .text-slate-400 { color: #475569 !important; }
+        .light-mode .glass-card { background: rgba(15, 23, 42, 0.04); border-color: rgba(15, 23, 42, 0.1); }
+        .light-mode nav { background-color: rgba(248, 250, 252, 0.9) !important; border-bottom: 1px solid rgba(15, 23, 42, 0.1); }
+        .light-mode .bg-slate-900 { background-color: #ffffff !important; border: 1px solid rgba(0,0,0,0.05); }
+        .light-mode input, .light-mode textarea { background: rgba(0,0,0,0.05) !important; color: #1e293b !important; border: 1px solid rgba(0,0,0,0.1) !important; }
+        .dua-banner { background: linear-gradient(to right, #d4af37, #f59e0b); color: #000; font-weight: 700; }
+    </style>
+</head>
+
+<body x-data="{ 
+    mobileMenu: false, lang: 'en', darkMode: true,
+    t: {
+        en: {
+            dua: 'وَقُل رَّبِّ زِدۡنِي عِلۡمٗا',
+            duaTrans: 'And say, My Lord, increase me in knowledge.',
+            loc: 'Zahlé, Lebanon • Age 15',
+            nav1: 'Vision', nav2: 'Projects', nav3: 'Objectives', nav4: 'Contact',
+            hero1: 'The Path of', hero2: 'Knowledge.',
+            heroP: 'Based in Zahlé, Lebanon, I am a student seeking the knowledge of Islam while learning the foundations of AI Engineering.',
+            cvBtn: 'Download CV',
+            statusH: 'Main Core Status', statusSub: 'Active Development',
+            aiSkill: 'LEARNING AI ENGINEERING', quranSkill: 'TRYING TO BECOME A HAFIZ',
+            projH2: 'Current Work', projP: 'In the process of building intelligent tools using modern AI models.',
+            alpha: 'In Progress', multiLLM: 'Doing an App (Multi-LLM)',
+            alphaDesc: 'I am currently doing an app that integrates ChatGPT, Gemini, and other LLMs. I am architecting the logic to create a seamless rapid-prototype.',
+            pathH2: 'Path of the Knowledge Seeker',
+            card1H: 'Trying to become a Hafiz', card1P: 'Dedicated to the journey of memorizing the Holy Quran, word for word.',
+            card2H: 'Islamic Student', card2P: 'Focused on seeking authentic knowledge of Islam to guide my life and ethics.',
+            card3H: 'AI Engineering Student', card3P: 'Learning how to build and implement AI systems for future innovation.',
+            touch: 'Get in Touch with Usef Tassi', sendBtn: 'Send Message',
+            formName: 'Full Name', formEmail: 'Email Address', formMsg: 'Message',
+            footCopy: 'All Knowledge is Light.'
+        },
+        ar: {
+            dua: 'وَقُل رَّبِّ زِدۡنِي عِلۡمٗا',
+            duaTrans: 'وقل رب زدني علماً',
+            loc: 'زحلة، لبنان • ١٥ سنة',
+            nav1: 'الرؤية', nav2: 'المشاريع', nav3: 'الأهداف', nav4: 'تواصل',
+            hero1: 'طريق', hero2: 'المعرفة.',
+            heroP: 'أقيم في زحلة، لبنان، أنا طالب أسعى لطلب العلم الشرعي مع تعلم أسس هندسة الذكاء الاصطناعي.',
+            cvBtn: 'تحميل السيرة الذاتية',
+            statusH: 'حالة النظام الأساسي', statusSub: 'تطوير نشط',
+            aiSkill: 'تعلم هندسة الذكاء الاصطناعي', quranSkill: 'أسعى لأصبح حافظاً للقرآن',
+            projH2: 'العمل الحالي', projP: 'في طور بناء أدوات ذكية باستخدام نماذج الذكاء الاصطناعي الحديثة.',
+            alpha: 'قيد التنفيذ', multiLLM: 'أقوم ببناء تطبيق (نماذج متعددة)',
+            alphaDesc: 'أقوم حالياً ببناء تطبيق يجمع بين ChatGPT و Gemini ونماذج أخرى، وأعمل على هندسة المنطق البرمجي الخاص به.',
+            pathH2: 'طريق طالب العلم',
+            card1H: 'أسعى لأكون حافظاً', card1P: 'مكرس نفسي لرحلة حفظ القرآن الكريم حرفاً بحرف.',
+            card2H: 'طالب علم شرعي', card2P: 'أركز على طلب العلم الشرعي الصحيح ليكون منهجاً لحياتي.',
+            card3H: 'طالب هندسة ذكاء اصطناعي', card3P: 'أتعلم كيفية بناء وأنظمة الذكاء الاصطناعي من أجل ابتكارات المستقبل.',
+            touch: 'تواصل مع يوسف طاسي', sendBtn: 'إرسال الرسالة',
+            formName: 'الاسم الكامل', formEmail: 'البريد الإلكتروني', formMsg: 'الرسالة',
+            footCopy: 'كل العلم نور.'
+        }
+    }
+}" :class="{'rtl': lang === 'ar', 'light-mode': !darkMode}">
+
+    <div class="dua-banner py-2 text-center text-sm md:text-base sticky top-0 z-[60] shadow-lg">
+        <span class="serif italic" x-text="t[lang].dua"></span>
+        <span class="mx-2 opacity-50">|</span>
+        <span class="text-[10px] md:text-xs uppercase tracking-widest" x-text="t[lang].duaTrans"></span>
+    </div>
+
+    <nav class="fixed w-full z-50 bg-[#0a0f1d]/90 backdrop-blur-md border-b border-white/10 mt-0">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold tracking-widest text-white serif uppercase">USEF TASSI</span>
+                    <span class="text-[10px] text-amber-500 tracking-[0.3em] font-bold uppercase" x-text="t[lang].loc"></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8 text-xs font-medium uppercase">
+                    <a href="#vision" class="nav-link text-gray-300 hover:text-white" x-text="t[lang].nav1"></a>
+                    <a href="#projects" class="nav-link text-gray-300 hover:text-white" x-text="t[lang].nav2"></a>
+                    <a href="#objectives" class="nav-link text-gray-300 hover:text-white" x-text="t[lang].nav3"></a>
+                    <div class="flex items-center gap-4 border-x border-white/10 px-4">
+                        <button @click="darkMode = !darkMode" class="text-lg transition hover:scale-110">
+                            <span x-show="darkMode">🌙</span><span x-show="!darkMode">☀️</span>
+                        </button>
+                        <div class="flex gap-2 text-[9px]">
+                            <button @click="lang = 'en'" :class="lang === 'en' ? 'text-amber-500 font-bold' : ''">EN</button>
+                            <button @click="lang = 'ar'" :class="lang === 'ar' ? 'text-amber-500 font-bold' : ''">AR</button>
+                        </div>
+                    </div>
+                    <a href="#contact" class="bg-amber-500 text-black px-5 py-2 rounded-full font-bold hover:bg-white transition" x-text="t[lang].nav4"></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="vision" class="relative pt-48 pb-32 px-6">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <h1 class="text-6xl md:text-8xl font-bold mb-8 serif italic text-white leading-tight">
+                    <span x-text="t[lang].hero1"></span> <br><span class="text-amber-500" x-text="t[lang].hero2"></span>
+                </h1>
+                <p class="text-xl text-slate-400 mb-10 max-w-xl" x-text="t[lang].heroP"></p>
+                <div class="flex flex-wrap gap-4 items-center">
+                    <a href="usef_tassi_cv.pdf" download class="bg-amber-500 text-black px-8 py-4 rounded-full font-bold hover:bg-white transition shadow-xl flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span x-text="t[lang].cvBtn"></span>
+                    </a>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/usef_tassi/" target="_blank" rel="noopener noreferrer" class="p-4 bg-white/5 rounded-full hover:bg-amber-500 hover:text-black transition">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="https://wa.me/96181542126" target="_blank" rel="noopener noreferrer" class="p-4 bg-white/5 rounded-full hover:bg-emerald-500 hover:text-white transition">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.216 1.36.191 1.872.115.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/usef.tassi" target="_blank" rel="noopener noreferrer" class="p-4 bg-white/5 rounded-full hover:bg-amber-500 hover:text-black transition">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative">
+                <div class="glass-card p-8 rounded-3xl bg-slate-900 border border-white/5">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center font-bold text-black text-xl">UT</div>
+                        <div><h4 class="font-bold text-white uppercase" x-text="t[lang].statusH"></h4><p class="text-xs text-amber-500 uppercase font-bold" x-text="t[lang].statusSub"></p></div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="h-2 bg-white/5 rounded-full"><div class="h-full bg-emerald-500 w-[65%] rounded-full shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div></div>
+                        <div class="flex justify-between text-[10px] font-mono"><span x-text="t[lang].quranSkill"></span><span>65%</span></div>
+                        <div class="h-2 bg-white/5 rounded-full"><div class="h-full bg-amber-500 w-[35%] rounded-full shadow-[0_0_8px_rgba(212,175,55,0.5)]"></div></div>
+                        <div class="flex justify-between text-[10px] font-mono"><span x-text="t[lang].aiSkill"></span><span>35%</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-32 px-6 bg-white/5">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold mb-4 serif" x-text="t[lang].projH2"></h2>
+            <p class="text-slate-400 mb-16 max-w-2xl text-lg" x-text="t[lang].projP"></p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card p-10 rounded-3xl">
+                    <div class="text-amber-500 mb-6 uppercase tracking-widest text-xs font-bold font-mono" x-text="t[lang].alpha"></div>
+                    <h3 class="text-3xl font-bold mb-4 text-white" x-text="t[lang].multiLLM"></h3>
+                    <p class="text-slate-400 leading-relaxed mb-8" x-text="t[lang].alphaDesc"></p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-1 bg-white/5 rounded-full text-xs text-slate-300 border border-white/10">ChatGPT</span>
+                        <span class="px-4 py-1 bg-white/5 rounded-full text-xs text-slate-300 border border-white/10">Gemini</span>
+                        <span class="px-4 py-1 bg-white/5 rounded-full text-xs text-slate-300 border border-white/10">Rapid Prototyping</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="objectives" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-16 serif" x-text="t[lang].pathH2"></h2>
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="p-8 border border-white/5 rounded-3xl">
+                    <div class="text-4xl mb-6">📖</div>
+                    <h4 class="text-xl font-bold mb-4 text-white" x-text="t[lang].card1H"></h4>
+                    <p class="text-slate-500" x-text="t[lang].card1P"></p>
+                </div>
+                <div class="p-8 border border-white/5 rounded-3xl bg-amber-600/5">
+                    <div class="text-4xl mb-6">⚖️</div>
+                    <h4 class="text-xl font-bold mb-4 text-white" x-text="t[lang].card2H"></h4>
+                    <p class="text-slate-500" x-text="t[lang].card2P"></p>
+                </div>
+                <div class="p-8 border border-white/5 rounded-3xl">
+                    <div class="text-4xl mb-6">🧠</div>
+                    <h4 class="text-xl font-bold mb-4 text-white" x-text="t[lang].card3H"></h4>
+                    <p class="text-slate-500" x-text="t[lang].card3P"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-6">
+        <div class="max-w-4xl mx-auto glass-card p-12 rounded-[3rem]">
+            <h3 class="text-4xl font-bold mb-12 serif text-center text-white" x-text="t[lang].touch"></h3>
+            <form action="https://formspree.io/f/useftassi@gmail.com" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col gap-2">
+                    <label class="text-[10px] uppercase tracking-widest text-amber-500 font-bold ml-2" x-text="t[lang].formName"></label>
+                    <input type="text" name="name" required class="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-amber-500 transition text-white">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-[10px] uppercase tracking-widest text-amber-500 font-bold ml-2" x-text="t[lang].formEmail"></label>
+                    <input type="email" name="email" required class="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-amber-500 transition text-white">
+                </div>
+                <div class="md:col-span-2 flex flex-col gap-2">
+                    <label class="text-[10px] uppercase tracking-widest text-amber-500 font-bold ml-2" x-text="t[lang].formMsg"></label>
+                    <textarea name="message" required rows="4" class="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-amber-500 transition text-white"></textarea>
+                </div>
+                <button type="submit" class="md:col-span-2 bg-amber-500 text-black font-bold py-5 rounded-2xl hover:bg-white transition uppercase tracking-widest" x-text="t[lang].sendBtn"></button>
+            </form>
+            <div class="mt-16 text-center border-t border-white/10 pt-12">
+                <p class="text-white font-bold text-lg">useftassi@gmail.com</p>
+                <p class="text-white font-bold text-lg mt-2">+961 81 542 126</p>
+                <p class="text-amber-500 text-xs mt-2 uppercase tracking-[0.3em]">Zahlé, Lebanon</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center opacity-40 text-[10px] uppercase tracking-[0.5em]">
+        &copy; 2026 Usef Tassi. <span x-text="t[lang].footCopy"></span>
+    </footer>
+</body>
+</html>
